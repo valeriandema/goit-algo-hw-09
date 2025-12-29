@@ -27,7 +27,7 @@ def measure_time(func, amount, iterations=100):
         func(amount)
         end = time.perf_counter()
         times.append(end - start)
-    return sum(times)
+    return sum(times) / len(times)
 
 
 def compare_algorithms(test_amounts):
@@ -68,6 +68,5 @@ if __name__ == "__main__":
     test_amounts = [10, 50, 100, 500, 1000, 5000, 10000, 50000, 100000]
 
     print("\nПорівняння продуктивності алгоритмів")
-    print("(середній час з 100 ітерацій для кожної суми)\n")
 
     compare_algorithms(test_amounts)
